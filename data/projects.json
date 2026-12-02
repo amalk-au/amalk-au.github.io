@@ -1,0 +1,99 @@
+[
+  {
+    "id": 1,
+    "title": "Tech Lexicon",
+    "description": "An open-source, curated knowledge repository designed to capture, organise, and provide easy access to high-quality technical resources across Software Engineering, Computer Engineering, Hardware Engineering, DevOps, Cybersecurity, Linux, Artificial Intelligence, and emerging technologies.",
+
+    "technologies": {
+      "frontend": ["JavaScript", "React", "HTML", "CSS", "Vite"],
+      "backend": ["Node.js", "Express.js", "PostgreSQL", "Prisma ORM", "JWT"],
+      "tools": ["Postman", "Git"]
+    },
+
+    "media": {
+      "thumbnail": "./assets/images/projects/tech-lexicon.png",
+      "screenshots": null,
+      "video": null
+    },
+
+    "links": {
+      "github": "https://github.com/amalk-au/tech-lexicon",
+      "live": null,
+      "writeup": null
+    },
+
+    "displaySettings": {
+      "category": "Full Stack",
+      "isVisible": true,
+      "featured": true,
+      "displayOrder": 1
+    }
+  },
+  {
+    "id": 2,
+    "title": "Social Circle",
+    "description": "A full-stack social networking application designed to help people stay connected with their closest friends through profiles, follow relationships and social interactions.",
+
+    "technologies": {
+      "frontend": ["React", "JavaScript", "Vite", "HTML", "CSS"],
+      "backend": [
+        "Node.js",
+        "Express.js",
+        "PostgreSQL",
+        "Prisma ORM",
+        "REST API",
+        "JWT Authentication"
+      ],
+      "tools": null
+    },
+
+    "media": {
+      "thumbnail": "./assets/images/projects/social-circle.png",
+      "screenshots": null,
+      "video": null
+    },
+
+    "links": {
+      "github": "https://github.com/amalk-au/social-circle-app",
+      "live": "https://amalk.au/social-circle-app/",
+      "writeup": null
+    },
+
+    "displaySettings": {
+      "category": "Full Stack",
+      "isVisible": true,
+      "featured": true,
+      "displayOrder": 2
+    }
+  },
+  {
+    "id": 3,
+    "title": "Full Stack Blog",
+    "description": "A full-stack blogging application built with React, Node.js, Express, and PostgreSQL. The application features a RESTful API, JWT-based authentication, protected routes, and role-based access control (RBAC), with separate interfaces for readers and writers.",
+
+    "technologies": {
+      "frontend": ["React"],
+      "backend": ["Node.js", "Express.js", "PostgreSQL", "JWT"],
+      "tools": null
+    },
+
+    "media": {
+      "thumbnail": "./assets/images/projects/blog-writer.png",
+      "screenshots": null,
+      "video": null
+    },
+
+    "links": {
+      "github": "https://github.com/amalk-au/full-stack-blog",
+      "live": "https://amalk.au/full-stack-blog",
+      "writeup": null
+    },
+
+    "displaySettings": {
+      "category": "Full Stack",
+      "isVisible": true,
+      "featured": true,
+      "displayOrder": 3
+    }
+  }
+]
