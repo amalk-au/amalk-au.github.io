@@ -5,9 +5,15 @@
     "description": "An open-source, curated knowledge repository designed to capture, organise, and provide easy access to high-quality technical resources across Software Engineering, Computer Engineering, Hardware Engineering, DevOps, Cybersecurity, Linux, Artificial Intelligence, and emerging technologies.",
 
     "technologies": {
-      "frontend": ["JavaScript", "React", "HTML", "CSS", "Vite"],
-      "backend": ["Node.js", "Express.js", "PostgreSQL", "Prisma ORM", "JWT"],
-      "tools": ["Postman", "Git"]
+      "frontend": ["Markdown"],
+      "backend": ["Github"],
+      "tools": null
+    },
+
+    "devops": {
+      "hosting": ["Github"],
+      "cloud": null,
+      "ciCd": null
     },
 
     "media": {
@@ -18,7 +24,7 @@
 
     "links": {
       "github": "https://github.com/amalk-au/tech-lexicon",
-      "live": null,
+      "live": "https://github.com/amalk-au/tech-lexicon",
       "writeup": null
     },
 
@@ -44,7 +50,13 @@
         "REST API",
         "JWT Authentication"
       ],
-      "tools": null
+      "tools": ["Postman"]
+    },
+
+    "devops": {
+      "hosting": ["Backend : https://render.com/", "Frontend : GitHub Pages"],
+      "cloud": null,
+      "ciCd": null
     },
 
     "media": {
@@ -72,9 +84,22 @@
     "description": "A full-stack blogging application built with React, Node.js, Express, and PostgreSQL. The application features a RESTful API, JWT-based authentication, protected routes, and role-based access control (RBAC), with separate interfaces for readers and writers.",
 
     "technologies": {
-      "frontend": ["React"],
-      "backend": ["Node.js", "Express.js", "PostgreSQL", "JWT"],
-      "tools": null
+      "frontend": ["React", "JavaScript", "Vite", "HTML", "CSS"],
+      "backend": [
+        "Node.js",
+        "Express.js",
+        "PostgreSQL",
+        "Prisma ORM",
+        "REST API",
+        "JWT Authentication"
+      ],
+      "tools": ["Postman"]
+    },
+
+    "devops": {
+      "hosting": ["Backend : https://render.com/", "Frontend : GitHub Pages"],
+      "cloud": null,
+      "ciCd": null
     },
 
     "media": {
