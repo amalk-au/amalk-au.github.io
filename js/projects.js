@@ -10,15 +10,12 @@ async function loadProjects() {
 
     const projects = await response.json();
 
-    console.log(projects);
-
     const visibleProjects = projects
       .filter((project) => project.displaySettings?.isVisible)
       .sort(
         (a, b) =>
           a.displaySettings.displayOrder - b.displaySettings.displayOrder,
       );
-
     renderProjects(visibleProjects);
   } catch (error) {
     console.error('Error loading projects:', error);
@@ -54,7 +51,7 @@ function createProjectCard(project) {
   image.loading = 'lazy';
 
   image.onerror = () => {
-    image.src = './assets/images/placeholder.png';
+    image.src = './assets/icons/favicon.png';
   };
 
   card.appendChild(image);
