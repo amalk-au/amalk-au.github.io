@@ -49,7 +49,7 @@ function createProjectCard(project) {
   // Project image
   const image = document.createElement('img');
   image.className = 'project-thumbnail';
-  image.src = project.media?.thumbnail || './assets/images/placeholder.png';
+  image.src = project.media?.thumbnail || './assets/icons/favicon.png';
   image.alt = `${project.title} project preview`;
   image.loading = 'lazy';
 

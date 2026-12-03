@@ -67,7 +67,6 @@ test('internal links do not return 404', async ({ page }) => {
 });
 
 // Test that images load successfully
-
 test('all images load successfully', async ({ page }) => {
   await page.goto('/');
 
@@ -77,13 +76,24 @@ test('all images load successfully', async ({ page }) => {
   for (let i = 0; i < count; i++) {
     const image = images.nth(i);
 
+    // Bring lazy-loaded images into the viewport.
+    await image.scrollIntoViewIfNeeded();
+
     await expect(image).toBeVisible();
 
-    const loaded = await image.evaluate(
-      (element) => element.complete && element.naturalWidth > 0,
-    );
+    // Wait for the image to finish loading.
+    await image.evaluate(async (element) => {
+      if (!element.complete) {
+        await new Promise((resolve, reject) => {
+          element.addEventListener('load', resolve, { once: true });
+          element.addEventListener('error', reject, { once: true });
+        });
+      }
 
-    expect(loaded, `Image at index ${i} failed to load`).toBe(true);
+      if (element.naturalWidth === 0) {
+        throw new Error(`Image failed to load: ${element.src}`);
+      }
+    });
   }
 });
 
