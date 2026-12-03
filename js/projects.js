@@ -1,6 +1,16 @@
-const projectsContainer = document.getElementById('projects-container');
+/**
+ * Loads project data, filters visible projects,
+ * sorts them by display order, and renders them.
+ *
+ * @param {HTMLElement} container - The projects container element.
+ * @returns {Promise<void>}
+ */
+export async function loadProjects(container) {
+  if (!container) {
+    console.error('Projects container not found.');
+    return;
+  }
 
-async function loadProjects() {
   try {
     const response = await fetch('./data/projects.json');
 
@@ -10,35 +20,51 @@ async function loadProjects() {
 
     const projects = await response.json();
 
+    if (!Array.isArray(projects)) {
+      throw new Error('Invalid projects data: expected an array.');
+    }
+
     const visibleProjects = projects
       .filter((project) => project.displaySettings?.isVisible)
       .sort(
         (a, b) =>
           a.displaySettings.displayOrder - b.displaySettings.displayOrder,
       );
-    renderProjects(visibleProjects);
+
+    renderProjects(container, visibleProjects);
   } catch (error) {
     console.error('Error loading projects:', error);
 
-    projectsContainer.textContent =
-      'Unable to load projects. Please try again later.';
+    container.textContent = 'Unable to load projects. Please try again later.';
   }
 }
 
-function renderProjects(projects) {
-  projectsContainer.replaceChildren();
+/**
+ * Renders project cards inside the provided container.
+ *
+ * @param {HTMLElement} container - The projects container element.
+ * @param {Array} projects - The filtered and sorted projects.
+ */
+function renderProjects(container, projects) {
+  container.replaceChildren();
 
   if (projects.length === 0) {
-    projectsContainer.textContent = 'No projects available.';
+    container.textContent = 'No projects available.';
     return;
   }
 
   projects.forEach((project) => {
     const card = createProjectCard(project);
-    projectsContainer.appendChild(card);
+    container.appendChild(card);
   });
 }
 
+/**
+ * Creates a project card element.
+ *
+ * @param {Object} project - Project data from projects.json.
+ * @returns {HTMLElement} The generated project card.
+ */
 function createProjectCard(project) {
   const card = document.createElement('article');
   card.className = 'project-card';
@@ -52,6 +78,7 @@ function createProjectCard(project) {
 
   image.onerror = () => {
     image.src = './assets/icons/favicon.png';
+    image.onerror = null;
   };
 
   card.appendChild(image);
@@ -77,10 +104,8 @@ function createProjectCard(project) {
   description.textContent = project.description;
   content.appendChild(description);
 
-  // Technologies
+  // Technologies and DevOps
   content.appendChild(createTagSection('Technologies', project.technologies));
-
-  // DevOps
   content.appendChild(createTagSection('DevOps', project.devops));
 
   // Project links
@@ -98,6 +123,13 @@ function createProjectCard(project) {
   return card;
 }
 
+/**
+ * Creates a section containing technology or DevOps tags.
+ *
+ * @param {string} title - The section heading.
+ * @param {Object} categories - Categorized items to display.
+ * @returns {HTMLElement} The generated tag section.
+ */
 function createTagSection(title, categories) {
   const section = document.createElement('div');
   section.className = 'project-tags-section';
@@ -109,7 +141,11 @@ function createTagSection(title, categories) {
   const tagsContainer = document.createElement('div');
   tagsContainer.className = 'project-tags';
 
-  if (categories && typeof categories === 'object') {
+  if (
+    categories &&
+    typeof categories === 'object' &&
+    !Array.isArray(categories)
+  ) {
     Object.entries(categories).forEach(([category, items]) => {
       if (!Array.isArray(items) || items.length === 0) return;
 
@@ -132,6 +168,13 @@ function createTagSection(title, categories) {
   return section;
 }
 
+/**
+ * Adds a project link to the provided container.
+ *
+ * @param {HTMLElement} container - The links container.
+ * @param {string} label - The link's display text.
+ * @param {string} url - The destination URL.
+ */
 function addProjectLink(container, label, url) {
   if (!url) return;
 
@@ -144,6 +187,3 @@ function addProjectLink(container, label, url) {
 
   container.appendChild(link);
 }
-
-// Load projects when the page is ready
-loadProjects();
