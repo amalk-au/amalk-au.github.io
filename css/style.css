@@ -374,7 +374,8 @@ main {
 .project-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  justify-content: center;
+  gap: 25px;
   margin-top: auto;
   padding-top: 20px;
 }
