@@ -246,7 +246,7 @@ main {
 }
 
 /* Projects Grid layouts */
-.grid-layout {
+/* .grid-layout {
   display: grid;
   grid-template-columns: auto;
   gap: 2.5rem;
@@ -267,6 +267,134 @@ main {
 
 .item ul {
   text-align: left;
+} */
+
+/* Projects section */
+.projects-section {
+  padding: 80px 20px;
+}
+
+.projects-section .container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.projects-section h2 {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.section-description {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+/* Projects grid */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 30px;
+}
+
+/* Project card */
+.project-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  background: #fff;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+/* Thumbnail */
+.project-thumbnail {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+/* Project content */
+.project-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 20px;
+}
+
+.project-content h3 {
+  margin: 0 0 10px;
+}
+
+.project-category {
+  align-self: flex-start;
+  padding: 5px 10px;
+  margin-bottom: 12px;
+  border-radius: 20px;
+  background: #eee;
+  font-size: 0.8rem;
+}
+
+.project-description {
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+/* Technology tags */
+.project-tags-section {
+  margin-bottom: 15px;
+}
+
+.project-tags-section h4 {
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.project-tag {
+  padding: 5px 10px;
+  border-radius: 5px;
+  background: #f0f0f0;
+  font-size: 0.8rem;
+}
+
+/* Project links */
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 20px;
+}
+
+.project-link {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 6px;
+  background: #222;
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.85rem;
+}
+
+.project-link:hover {
+  background: #444;
+}
+
+.loading-message {
+  text-align: center;
 }
 
 /* Contact Me Styles */
