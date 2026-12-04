@@ -85,6 +85,7 @@
   /* Projects */
   --colour-project-card-background: #ffffff;
   --colour-projects-shadow: #b1b9fc;
+  --colour-project-thumbnail-border-shadow: #137e05;
   --colour-project-card-border: #747474;
   --colour-project-card-shadow: rgba(0, 0, 0, 0.1);
   --colour-project-category-background: #cfd3eb;
@@ -405,6 +406,9 @@ main {
   width: 100%;
   height: var(--size-thumbnail-height);
   object-fit: cover;
+  border-radius: var(--radius-sm);
+  box-shadow: 0 0.1rem 0 var(--colour-project-thumbnail-border-shadow);
+  padding: var(--spacing-xs);
 }
 
 /* Project Content */
