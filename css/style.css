@@ -457,8 +457,8 @@ footer ul {
 }
 
 footer p {
-  margin: 0; /*This will keep the footer text aligned with the links */
-  font-size: 0.5rem;
+  margin: 0;
+  font-size: 0.8rem;
 }
 
 footer a:hover,
