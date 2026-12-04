@@ -54,18 +54,43 @@
   box-sizing: border-box;
 }
 /* All The Colours of the website should ONLY be updated here using CSS Variables */
+/* All website colours should ONLY be updated here using CSS Variables */
 :root {
+  /* General */
   --colour-primary: #ffffff;
   --colour-background: #ffffff;
   --colour-text: #000000;
+
+  /* Navigation */
   --colour-menu-shadow: #f8885f;
+  --colour-link-hover: #007bff;
+
+  /* Hero */
   --colour-hero-shadow: #0db21d;
   --colour-hero-action-background: #0db21d;
   --colour-hero-text: #ffffff;
+
+  /* About */
   --colour-about-shadow: #ffafa1;
+
+  /* Grid */
   --colour-grid-item: #c8e5ff;
-  --colour-link-hover: #007bff;
+
+  /* Projects */
+  --colour-project-card-background: #ffffff;
+  --colour-project-card-border: #747474;
+  --colour-project-card-shadow: rgba(0, 0, 0, 0.1);
+  --colour-project-category-background: #cfd3eb;
+  --colour-project-tag-background: #d5d5c5;
+  --colour-project-link-background: #165a27;
+  --colour-project-link-hover: #ff8000;
+  --colour-project-link-text: #ffffff;
+
+  /* Footer */
   --colour-footer-shadow: #ffff10;
+
+  /* Miscellaneous */
+  --colour-heart: red;
 }
 
 html {
@@ -301,9 +326,9 @@ main {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  border: 1px solid #ddd;
+  border: 1px solid var(--colour-project-card-border);
   border-radius: 12px;
-  background: #fff;
+  background: var(--colour-project-card-background);
   transition:
     transform 0.2s ease,
     box-shadow 0.2s ease;
@@ -311,7 +336,7 @@ main {
 
 .project-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 8px 24px var(--colour-project-card-shadow);
 }
 
 /* Thumbnail */
@@ -338,7 +363,7 @@ main {
   padding: 5px 10px;
   margin-bottom: 12px;
   border-radius: 20px;
-  background: #eee;
+  background: var(--colour-project-category-background);
   font-size: 0.8rem;
 }
 
@@ -366,7 +391,7 @@ main {
 .project-tag {
   padding: 5px 10px;
   border-radius: 5px;
-  background: #f0f0f0;
+  background: var(--colour-project-tag-background);
   font-size: 0.8rem;
 }
 
@@ -384,14 +409,14 @@ main {
   display: inline-block;
   padding: 8px 14px;
   border-radius: 6px;
-  background: #222;
-  color: #fff;
+  background: var(--colour-project-link-background);
+  color: var(--colour-project-link-text);
   text-decoration: none;
   font-size: 0.85rem;
 }
 
 .project-link:hover {
-  background: #444;
+  background: var(--colour-project-link-hover);
 }
 
 .loading-message {
@@ -442,5 +467,5 @@ footer a:focus {
 }
 
 .heart {
-  color: red;
+  color: var(--colour-heart);
 }
