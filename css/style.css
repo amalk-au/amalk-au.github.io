@@ -1,5 +1,5 @@
 /* =================================
-   1. Custom fonts
+   1. Custom Fonts
    ================================= */
 
 @font-face {
@@ -47,15 +47,21 @@
   font-display: swap;
 }
 
+/* =================================
+   2. Design Variables
+   ================================= */
+
 /* Base Styles */
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
-/* All The Colours of the website should ONLY be updated here using CSS Variables */
-/* All website colours should ONLY be updated here using CSS Variables */
+
+/* All website design values should be managed here */
 :root {
+  /* Colours */
+
   /* General */
   --colour-primary: #ffffff;
   --colour-background: #ffffff;
@@ -91,30 +97,77 @@
 
   /* Miscellaneous */
   --colour-heart: red;
+
+  /* Spacing */
+
+  --spacing-2xs: 0.25rem;
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 0.75rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.25rem;
+  --spacing-xl: 1.5rem;
+  --spacing-2xl: 2rem;
+  --spacing-3xl: 2.5rem;
+  --spacing-4xl: 3rem;
+
+  /* Sizing */
+
+  --size-icon-sm: 2rem;
+  --size-icon-md: 3rem;
+  --size-thumbnail-height: 12.5rem;
+
+  --size-content-sm: 70ch;
+  --size-content-md: 75rem;
+  --size-content-lg: 90vw;
+
+  /* Border Radius */
+
+  --radius-sm: 0.3125rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  --radius-2xl: 1.5rem;
+  --radius-full: 9999px;
+
+  /* Typography */
+
+  --font-size-xs: 0.5rem;
+  --font-size-sm: 0.8rem;
+  --font-size-md: 0.85rem;
+  --font-size-lg: 0.9rem;
+  --font-size-xl: 1rem;
+
+  /* Transitions */
+
+  --transition-fast: 0.2s ease;
 }
+
+/* =================================
+   3. Base Styles
+   ================================= */
 
 html {
   font-size: 16px;
   scroll-behavior: smooth;
 }
+
 body {
   display: flex;
   flex-direction: column;
   font-family: 'Ubuntu', sans-serif;
   line-height: 1.5;
-  min-height: 100vh; /* Takes full height of the screen */
-  margin: 0; /* removes default margins */
+  min-height: 100vh;
+  margin: 0;
   color: var(--colour-text);
   background-color: var(--colour-background);
 }
 
-/* Heading Styling */
+/* =================================
+   4. Heading Styling
+   ================================= */
+
 h1 {
-  font-size: clamp(
-    1.5rem,
-    5vw,
-    3rem
-  ); /* Minimum 1.5rem, Preferred 5vw, Maximum 3rem */
+  font-size: clamp(1.5rem, 5vw, 3rem);
   font-weight: 700;
   line-height: 1.2;
   color: var(--colour-text);
@@ -140,20 +193,25 @@ a {
   font-weight: bold;
 }
 
-/* Header Styling */
+/* =================================
+   5. Header Styling
+   ================================= */
+
 header {
   text-align: center;
-  padding: 1rem 1.25rem;
+  padding: var(--spacing-md) var(--spacing-lg);
   background: var(--colour-background);
   color: var(--colour-text);
 }
 
-/* Navigation Bar Styling */
+/* =================================
+   6. Navigation Bar Styling
+   ================================= */
 
 nav {
   background: var(--colour-background);
-  padding: 1rem 5%;
-  border-radius: 1rem;
+  padding: var(--spacing-md) 5%;
+  border-radius: var(--radius-2xl);
   box-shadow: 0 0 0.5rem var(--colour-menu-shadow);
 }
 
@@ -163,7 +221,7 @@ nav menu {
   list-style-type: none;
   margin: 0;
   padding: 0;
-  gap: 1.25rem; /* This is 20px (20 / 16 = 1.25) */
+  gap: var(--spacing-lg);
   justify-content: center;
 }
 
@@ -174,54 +232,65 @@ nav a:focus {
   outline-offset: 5px;
 }
 
-/* Main Content Styling */
+/* =================================
+   7. Main Content Styling
+   ================================= */
+
 main {
-  flex: 1; /* This "grows" to fill all available space, pushing the footer down */
+  flex: 1;
   text-align: center;
   padding: 0.1rem;
   background-color: var(--colour-background);
 }
+
+/* =================================
+   8. Hero Section
+   ================================= */
 
 .hero {
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: left;
-  border-radius: 1.5rem;
+  border-radius: var(--radius-2xl);
   box-shadow: 0 0.25rem 0.375rem var(--colour-hero-shadow);
-  padding: 0.5rem;
+  padding: var(--spacing-xs);
 }
 
 .hero-actions {
   display: flex;
-  gap: 1rem;
+  gap: var(--spacing-md);
   align-items: center;
 }
 
 .hero-actions a {
   display: inline-block;
-  padding: 0.75rem 1.25rem;
+  padding: var(--spacing-sm) var(--spacing-lg);
   text-decoration: none;
-  border-radius: 8px;
+  border-radius: var(--radius-lg);
   background-color: var(--colour-hero-action-background);
   color: var(--colour-hero-text);
 }
+
+/* =================================
+   9. About Section
+   ================================= */
 
 .about-class {
   display: flex;
   flex-direction: column;
   flex: 1;
-  border-radius: 1.5rem;
+  border-radius: var(--radius-2xl);
   box-shadow: 0 0.25rem 0.375rem var(--colour-about-shadow);
   align-items: center;
   text-align: left;
-  padding: 1rem;
+  padding: var(--spacing-md);
 }
 
 .about-class p {
-  margin: 0 0 1rem;
+  margin: 0 0 var(--spacing-md);
   line-height: 1.7;
-  max-width: 70ch;
+  max-width: var(--size-content-sm);
 }
 
 .about-class ul,
@@ -233,31 +302,38 @@ main {
   padding: 5px;
 }
 
+/* =================================
+   10. Tech Stack
+   ================================= */
+
 .tech-stack-div {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: var(--spacing-md);
 }
 
 .tech-stack-category {
   display: flex;
   align-items: center;
-  /* flex-wrap:wrap; */
   justify-content: left;
-  gap: 0.5rem;
+  gap: var(--spacing-xs);
 }
 
 .tech-logos {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: var(--spacing-sm);
   flex-wrap: wrap;
 }
 
 .svgLogos {
-  width: 3rem;
-  height: 2rem;
+  width: var(--size-icon-md);
+  height: var(--size-icon-sm);
 }
+
+/* =================================
+   11. Contact Links
+   ================================= */
 
 .contact-links {
   display: flex;
@@ -265,42 +341,21 @@ main {
   flex-wrap: wrap;
   align-items: center;
   align-content: center;
-  gap: 2rem;
-  width: 4rem;
-  height: 4rem;
+  gap: var(--spacing-2xl);
+  width: var(--size-icon-md);
+  height: var(--size-icon-md);
 }
 
-/* Projects Grid layouts */
-/* .grid-layout {
-  display: grid;
-  grid-template-columns: auto;
-  gap: 2.5rem;
-  padding: 2.5rem 5%;
-  max-width: 90vw;
-  margin: 0 auto;
-}
+/* =================================
+   12. Projects Section
+   ================================= */
 
-.item {
-  background: var(--colour-background);
-  color: var(--colour-text);
-  padding: 1.25rem;
-  border-radius: 1.5rem;
-  box-shadow: 0 0.25rem 0.375rem var(--colour-grid-item);
-  text-align: left;
-  padding: 1rem;
-}
-
-.item ul {
-  text-align: left;
-} */
-
-/* Projects section */
 .projects-section {
   padding: 80px 20px;
 }
 
 .projects-section .container {
-  max-width: 1200px;
+  max-width: var(--size-content-md);
   margin: 0 auto;
 }
 
@@ -314,24 +369,26 @@ main {
   margin-bottom: 40px;
 }
 
-/* Projects grid */
+/* Projects Grid */
+
 .projects-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
   gap: 30px;
 }
 
-/* Project card */
+/* Project Card */
+
 .project-card {
   display: flex;
   flex-direction: column;
   overflow: hidden;
   border: 1px solid var(--colour-project-card-border);
-  border-radius: 12px;
+  border-radius: var(--radius-xl);
   background: var(--colour-project-card-background);
   transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast);
 }
 
 .project-card:hover {
@@ -340,18 +397,20 @@ main {
 }
 
 /* Thumbnail */
+
 .project-thumbnail {
   width: 100%;
-  height: 200px;
+  height: var(--size-thumbnail-height);
   object-fit: cover;
 }
 
-/* Project content */
+/* Project Content */
+
 .project-content {
   display: flex;
   flex-direction: column;
   flex: 1;
-  padding: 20px;
+  padding: var(--spacing-xl);
 }
 
 .project-content h3 {
@@ -362,57 +421,59 @@ main {
   align-self: flex-start;
   padding: 5px 10px;
   margin-bottom: 12px;
-  border-radius: 20px;
+  border-radius: var(--radius-full);
   background: var(--colour-project-category-background);
-  font-size: 0.8rem;
+  font-size: var(--font-size-sm);
 }
 
 .project-description {
   line-height: 1.6;
-  margin-bottom: 20px;
+  margin-bottom: var(--spacing-xl);
 }
 
-/* Technology tags */
+/* Technology Tags */
+
 .project-tags-section {
   margin-bottom: 15px;
 }
 
 .project-tags-section h4 {
   margin-bottom: 8px;
-  font-size: 0.9rem;
+  font-size: var(--font-size-lg);
 }
 
 .project-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--spacing-xs);
 }
 
 .project-tag {
   padding: 5px 10px;
-  border-radius: 5px;
+  border-radius: var(--radius-sm);
   background: var(--colour-project-tag-background);
-  font-size: 0.8rem;
+  font-size: var(--font-size-sm);
 }
 
-/* Project links */
+/* Project Links */
+
 .project-links {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 25px;
   margin-top: auto;
-  padding-top: 20px;
+  padding-top: var(--spacing-xl);
 }
 
 .project-link {
   display: inline-block;
   padding: 8px 14px;
-  border-radius: 6px;
+  border-radius: var(--radius-md);
   background: var(--colour-project-link-background);
   color: var(--colour-project-link-text);
   text-decoration: none;
-  font-size: 0.85rem;
+  font-size: var(--font-size-md);
 }
 
 .project-link:hover {
@@ -423,25 +484,31 @@ main {
   text-align: center;
 }
 
-/* Contact Me Styles */
+/* =================================
+   13. Contact Me
+   ================================= */
+
 .contact-div {
   display: flex;
   flex-direction: column;
   list-style: none;
   align-items: center;
   text-align: left;
-  padding: 1rem;
+  padding: var(--spacing-md);
 }
 
-/* Footer Styling */
+/* =================================
+   14. Footer Styling
+   ================================= */
+
 footer {
   display: flex;
   flex-direction: row;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 1rem;
-  font-size: 0.8rem;
-  padding: 1rem 1rem;
+  gap: var(--spacing-md);
+  font-size: var(--font-size-sm);
+  padding: var(--spacing-md);
   background: var(--colour-background);
   color: var(--colour-text);
   box-shadow: 0 0 0.3rem var(--colour-footer-shadow);
@@ -453,12 +520,12 @@ footer ul {
   list-style-type: none;
   margin: 0;
   padding: 0;
-  gap: 1.25rem; /* This is 20px (20 / 16 = 1.25) */
+  gap: var(--spacing-lg);
 }
 
 footer p {
   margin: 0;
-  font-size: 0.8rem;
+  font-size: var(--font-size-sm);
 }
 
 footer a:hover,
