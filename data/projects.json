@@ -54,7 +54,10 @@
     },
 
     "devops": {
-      "hosting": ["Backend : render.com", "Frontend : GitHub Pages"],
+      "hosting": [
+        "Backend Hosting: render.com",
+        "Frontend Hosting: GitHub Pages"
+      ],
       "cloud": null,
       "ciCd": null
     },
