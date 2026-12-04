@@ -87,16 +87,16 @@ function createProjectCard(project) {
   const content = document.createElement('div');
   content.className = 'project-content';
 
-  // Title
-  const title = document.createElement('h3');
-  title.textContent = project.title;
-  content.appendChild(title);
-
-  // Category
+  // Frontend, Backend, Fullstack Category
   const category = document.createElement('span');
   category.className = 'project-category';
   category.textContent = project.displaySettings?.category || 'Project';
   content.appendChild(category);
+
+  // Title
+  const title = document.createElement('h3');
+  title.textContent = project.title;
+  content.appendChild(title);
 
   // Description
   const description = document.createElement('p');
@@ -105,8 +105,10 @@ function createProjectCard(project) {
   content.appendChild(description);
 
   // Technologies and DevOps
-  content.appendChild(createTagSection('Technologies', project.technologies));
-  content.appendChild(createTagSection('DevOps', project.devops));
+  content.appendChild(
+    createTagSection('Technology Stack', project.technologies),
+  );
+  content.appendChild(createTagSection('Hosting', project.devops));
 
   // Project links
   const links = document.createElement('div');

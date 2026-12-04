@@ -425,7 +425,7 @@ main {
 }
 
 .project-category {
-  align-self: flex-start;
+  align-self: center;
   padding: 5px 10px;
   margin-bottom: 12px;
   border-radius: var(--radius-full);
