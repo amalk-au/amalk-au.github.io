@@ -6,12 +6,12 @@
 
     "technologies": {
       "frontend": ["Markdown"],
-      "backend": ["Github"],
+      "backend": null,
       "tools": null
     },
 
     "devops": {
-      "hosting": ["Github"],
+      "hosting": ["Frontend Hosting : GitHub"],
       "cloud": null,
       "ciCd": null
     },
@@ -29,7 +29,7 @@
     },
 
     "displaySettings": {
-      "category": "Full Stack",
+      "category": "Frontend",
       "isVisible": true,
       "featured": true,
       "displayOrder": 1
@@ -41,7 +41,7 @@
     "description": "A full-stack social networking application designed to help people stay connected with their closest friends through profiles, follow relationships and social interactions.",
 
     "technologies": {
-      "frontend": ["React", "JavaScript", "Vite", "HTML", "CSS"],
+      "frontend": ["React", "JavaScript", "HTML", "CSS", "Vite"],
       "backend": [
         "Node.js",
         "Express.js",
@@ -54,7 +54,7 @@
     },
 
     "devops": {
-      "hosting": ["Backend : https://render.com/", "Frontend : GitHub Pages"],
+      "hosting": ["Backend : render.com", "Frontend : GitHub Pages"],
       "cloud": null,
       "ciCd": null
     },
@@ -84,7 +84,7 @@
     "description": "A full-stack blogging application built with React, Node.js, Express, and PostgreSQL. The application features a RESTful API, JWT-based authentication, protected routes, and role-based access control (RBAC), with separate interfaces for readers and writers.",
 
     "technologies": {
-      "frontend": ["React", "JavaScript", "Vite", "HTML", "CSS"],
+      "frontend": ["React", "JavaScript", "HTML", "CSS", "Vite"],
       "backend": [
         "Node.js",
         "Express.js",
@@ -97,7 +97,10 @@
     },
 
     "devops": {
-      "hosting": ["Backend : https://render.com/", "Frontend : GitHub Pages"],
+      "hosting": [
+        "Backend Hosting: render.com",
+        "Frontend Hosting: GitHub Pages"
+      ],
       "cloud": null,
       "ciCd": null
     },
