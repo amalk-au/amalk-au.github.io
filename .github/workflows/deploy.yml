@@ -92,21 +92,49 @@ jobs:
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
+      # ----------------------------------------
+      # Prepare deployment files
+      # ----------------------------------------
       - name: Prepare website files
         run: |
           mkdir _site
 
+          # Copy root website files
           cp index.html 404.html CNAME robots.txt sitemap.xml _site/
 
-          cp -r assets css js _site/
+          # Copy website directories
+          cp -r assets css js data _site/
 
+          # Disable Jekyll processing
           touch _site/.nojekyll
 
+      # ----------------------------------------
+      # Verify deployment files
+      # ----------------------------------------
+      - name: Verify website files
+        run: |
+          echo "Checking deployment files..."
+
+          test -f _site/index.html
+          test -f _site/404.html
+          test -f _site/data/projects.json
+
+          echo "Deployment directory structure:"
+          find _site -maxdepth 3 -type f | sort
+
+          echo "Website files verified successfully."
+
+      # ----------------------------------------
+      # Upload deployment artifact
+      # ----------------------------------------
       - name: Upload website artifact
         uses: actions/upload-pages-artifact@v4
         with:
           path: _site
 
+      # ----------------------------------------
+      # Deploy to GitHub Pages
+      # ----------------------------------------
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
