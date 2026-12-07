@@ -1,3 +1,4 @@
+import projects from '../data/projects.json' with { type: 'json' };
 /**
  * Loads project data, filters visible projects,
  * sorts them by display order, and renders them.
@@ -5,23 +6,15 @@
  * @param {HTMLElement} container - The projects container element.
  * @returns {Promise<void>}
  */
-export async function loadProjects(container) {
+export function loadProjects(container) {
   if (!container) {
     console.error('Projects container not found.');
     return;
   }
 
   try {
-    const response = await fetch('./data/projects.json');
-
-    if (!response.ok) {
-      throw new Error(`Failed to load projects: ${response.status}`);
-    }
-
-    const projects = await response.json();
-
     if (!Array.isArray(projects)) {
-      throw new Error('Invalid projects data: expected an array.');
+      throw new Error(`Invalid projects data: expected an array.`);
     }
 
     const visibleProjects = projects
